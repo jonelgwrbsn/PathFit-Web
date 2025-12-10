@@ -4,7 +4,7 @@ import { exercises } from '../data/exercises';
 import { wellnessInfo } from '../data/wellness';
 import { ExerciseCard } from '../components/ExerciseCard';
 import { ScrollToTop } from '../components/ScrollToTop';
-import { Wind, ArrowLeft, Utensils, Moon, Activity } from 'lucide-react';
+import { Wind, ArrowLeft, Utensils, Moon, Activity, Heart } from 'lucide-react';
 import { Button } from '../components/ui/button';
 
 interface AerobicPageProps {
@@ -12,11 +12,12 @@ interface AerobicPageProps {
 }
 
 export const AerobicPage = ({ onNavigate }: AerobicPageProps) => {
-  const [activeTab, setActiveTab] = useState<'exercises' | 'nutrition' | 'recovery'>('exercises');
+  const [activeTab, setActiveTab] = useState<'exercises' | 'nutrition' | 'recovery' | 'benefits'>('exercises');
   const aerobicExercises = exercises.filter(e => e.type === 'aerobic');
 
   const tabs = [
     { id: 'exercises', label: 'Exercises', icon: Activity },
+    { id: 'benefits', label: 'Benefits', icon: Heart },
     { id: 'nutrition', label: 'Nutrition', icon: Utensils },
     { id: 'recovery', label: 'Recovery', icon: Moon },
   ];
@@ -105,6 +106,96 @@ export const AerobicPage = ({ onNavigate }: AerobicPageProps) => {
                   <ExerciseCard exercise={exercise} />
                 </motion.div>
               ))}
+            </motion.div>
+          )}
+
+          {activeTab === 'benefits' && (
+            <motion.div 
+              key="benefits"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.4 }}
+              className="space-y-8"
+            >
+              {/* Exercise Definition */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.1 }}
+                className="bg-white p-10 rounded-[2rem] border border-slate-100 shadow-sm hover:shadow-lg transition-all"
+              >
+                <div className="w-14 h-14 bg-teal-50 rounded-2xl flex items-center justify-center text-teal-600 mb-8">
+                  <Heart size={28} />
+                </div>
+                <h2 className="text-3xl font-bold text-slate-900 mb-4">What is Exercise?</h2>
+                <p className="text-xl text-slate-600 leading-relaxed">
+                  Exercise is any physical activity that makes your body work harder than normal. It helps improve strength, endurance, flexibility, and overall health.
+                </p>
+              </motion.div>
+
+              {/* Benefits Grid */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.2 }}
+                  className="bg-gradient-to-br from-teal-50 to-teal-100 p-10 rounded-[2rem] border border-teal-200 shadow-sm hover:shadow-lg transition-all"
+                >
+                  <div className="w-14 h-14 bg-teal-500 rounded-2xl flex items-center justify-center text-white mb-8">
+                    <Heart size={28} />
+                  </div>
+                  <h3 className="text-2xl font-bold text-slate-900 mb-6">Benefits of Exercise</h3>
+                  <ul className="space-y-4">
+                    <li className="flex items-start gap-3">
+                      <div className="w-2 h-2 bg-teal-500 rounded-full mt-2 flex-shrink-0"></div>
+                      <span className="text-slate-700 text-lg font-medium">Strengthens muscles and bones</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <div className="w-2 h-2 bg-teal-500 rounded-full mt-2 flex-shrink-0"></div>
+                      <span className="text-slate-700 text-lg font-medium">Improves cardiovascular health</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <div className="w-2 h-2 bg-teal-500 rounded-full mt-2 flex-shrink-0"></div>
+                      <span className="text-slate-700 text-lg font-medium">Reduces stress and anxiety</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <div className="w-2 h-2 bg-teal-500 rounded-full mt-2 flex-shrink-0"></div>
+                      <span className="text-slate-700 text-lg font-medium">Boosts energy and immune system</span>
+                    </li>
+                  </ul>
+                </motion.div>
+
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.3 }}
+                  className="bg-gradient-to-br from-slate-50 to-slate-100 p-10 rounded-[2rem] border border-slate-200 shadow-sm hover:shadow-lg transition-all"
+                >
+                  <div className="w-14 h-14 bg-slate-500 rounded-2xl flex items-center justify-center text-white mb-8">
+                    <Activity size={28} />
+                  </div>
+                  <h3 className="text-2xl font-bold text-slate-900 mb-6">Aerobic Specific Benefits</h3>
+                  <ul className="space-y-4">
+                    <li className="flex items-start gap-3">
+                      <div className="w-2 h-2 bg-slate-500 rounded-full mt-2 flex-shrink-0"></div>
+                      <span className="text-slate-700 text-lg font-medium">Enhances lung capacity</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <div className="w-2 h-2 bg-slate-500 rounded-full mt-2 flex-shrink-0"></div>
+                      <span className="text-slate-700 text-lg font-medium">Improves oxygen utilization</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <div className="w-2 h-2 bg-slate-500 rounded-full mt-2 flex-shrink-0"></div>
+                      <span className="text-slate-700 text-lg font-medium">Builds endurance stamina</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <div className="w-2 h-2 bg-slate-500 rounded-full mt-2 flex-shrink-0"></div>
+                      <span className="text-slate-700 text-lg font-medium">Supports heart health</span>
+                    </li>
+                  </ul>
+                </motion.div>
+              </div>
             </motion.div>
           )}
 
